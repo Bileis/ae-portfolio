@@ -5,8 +5,8 @@ category: "Visual Effects"
 tags: ["AE", "Particular"]
 media:
   type: "image"
-  src: "poster-placeholder.svg"
-  poster: "poster-placeholder.svg"
+  src: "cover.jpg"
+  poster: "cover.jpg"
 description: |
   使用 Trapcode Particular 插件制作的粒子消散转场效果，
   通过调整粒子物理参数实现自然的烟雾消散动画。
