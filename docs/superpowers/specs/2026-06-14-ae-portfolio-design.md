@@ -65,8 +65,9 @@ category: "Motion Graphics"       # 主分类
 tags: ["AE", "C4D"]               # 软件/工具标签
 type: "video"                     # "video" 或 "image"
 media:
-  src: "/assets/works/xxx.mp4"    # 媒体文件路径或嵌入链接
-  poster: "/assets/works/xxx.jpg" # 视频封面缩略图
+  type: "embed"                    # "embed"（在线视频嵌入）| "video"（本地MP4）| "image"（图片）
+  src: "https://..."               # 嵌入URL 或 本地文件相对路径
+  poster: "/assets/works/xxx.jpg"  # 封面缩略图（必填）
 description: "作品描述..."
 featured: true                    # 是否在首页展示
 date: 2026-01-15                  # 制作日期
@@ -152,12 +153,19 @@ ae-portfolio/
 └── README.md
 ```
 
-### 视频托管策略
+### 媒体资源策略
 
-由于 GitHub Pages 对单个文件有大小限制，视频文件建议：
-- **主要方案:** 上传到 Bilibili / YouTube，页面中嵌入播放器
-- **备选方案:** 小文件（< 50MB）直接放在仓库中
-- **封面图:** 本地托管，确保缩略图快速加载
+**视频:** GitHub 单文件限制 100MB，不建议直接存放视频。采用分层方案：
+
+| 优先级 | 方案 | 适用场景 |
+|--------|------|----------|
+| 首选 | 上传到 Bilibili / YouTube，嵌入播放器 | 完整作品视频，展示完整动画 |
+| 备选 | 转为 GIF/WebP 动图（< 10MB）存放在仓库 | 短循环片段，无需播放器 |
+| 补充 | 本地 MP4（< 50MB）+ HTML5 `<video>` | 短小精悍的演示视频 |
+
+**封面图:** 所有作品需提供一张封面缩略图（建议 16:9，1200px 宽），本地托管保证加载速度。
+
+**图片:** 静态作品图片直接存放于 `src/assets/works/`，建议 WebP 格式，单张 < 500KB。
 
 ## 7. 部署流程
 
