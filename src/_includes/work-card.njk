@@ -1,0 +1,16 @@
+<div class="grid-item" data-category="{{ work.data.category }}">
+  <a href="{{ site.basePath }}works/{{ work.fileSlug }}/" class="work-card">
+    <div class="work-card-image">
+      <img src="{{ site.basePath }}assets/works/{{ work.data.media.poster }}" alt="{{ work.data.title }}" loading="lazy">
+      {% if work.data.media.type == "embed" or work.data.media.type == "video" %}
+      <span class="work-card-badge">视频</span>
+      {% else %}
+      <span class="work-card-badge">图片</span>
+      {% endif %}
+    </div>
+    <div class="work-card-info">
+      <h3>{{ work.data.title }}</h3>
+      <span class="work-card-category">{{ work.data.category }}</span>
+    </div>
+  </a>
+</div>
