@@ -1,0 +1,75 @@
+---
+layout: base.njk
+pagination:
+  data: collections.works
+  size: 1
+  alias: work
+permalink: "works/{{ work.fileSlug }}/index.html"
+---
+
+{% set prevWork = work | getPreviousCollectionItem(collections.works) %}
+{% set nextWork = work | getNextCollectionItem(collections.works) %}
+
+<article class="work-detail">
+  {# 媒体区域 #}
+  <div class="work-detail-media">
+    {% if work.data.media.type == "embed" %}
+      {# 嵌入播放器 (Bilibili / YouTube) #}
+      <div style="position:relative;padding-bottom:56.25%;height:0;">
+        <iframe
+          src="{{ work.data.media.src }}"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    {% elif work.data.media.type == "video" %}
+      <video controls poster="{{ site.basePath }}assets/works/{{ work.data.media.poster }}" preload="metadata">
+        <source src="{{ site.basePath }}assets/works/{{ work.data.media.src }}" type="video/mp4">
+      </video>
+    {% else %}
+      <img src="{{ site.basePath }}assets/works/{{ work.data.media.src }}" alt="{{ work.data.title }}">
+    {% endif %}
+  </div>
+
+  {# 信息区域 #}
+  <div class="work-detail-info">
+    <h1>{{ work.data.title }}</h1>
+
+    <div class="work-detail-meta">
+      <span>{{ work.data.category }}</span>
+      <span>{{ work.data.date | dateString }}</span>
+    </div>
+
+    <div class="work-detail-tags">
+      <span class="tag category">{{ work.data.category }}</span>
+      {% for tag in work.data.tags %}
+        <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+
+    {% if work.data.description %}
+    <div class="work-detail-description">
+      {{ work.data.description | safe }}
+    </div>
+    {% endif %}
+  </div>
+
+  {# 前后导航 #}
+  <nav class="work-detail-nav">
+    <div>
+      {% if prevWork %}
+      <a href="{{ site.basePath }}works/{{ prevWork.fileSlug }}/">← {{ prevWork.data.title }}</a>
+      {% endif %}
+    </div>
+    <div>
+      <a href="{{ site.basePath }}portfolio/">返回作品库</a>
+    </div>
+    <div>
+      {% if nextWork %}
+      <a href="{{ site.basePath }}works/{{ nextWork.fileSlug }}/">{{ nextWork.data.title }} →</a>
+      {% endif %}
+    </div>
+  </nav>
+</article>

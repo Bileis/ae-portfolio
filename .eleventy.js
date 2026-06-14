@@ -26,6 +26,15 @@ module.exports = function (eleventyConfig) {
     return Array.from(cats);
   });
 
+  // 日期格式化过滤器
+  eleventyConfig.addFilter("dateString", function (date) {
+    if (!date) return "";
+    var d = new Date(date);
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    return y + "-" + m;
+  });
+
   return {
     dir: {
       input: "src",
