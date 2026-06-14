@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: 作品库
+---
+
+<section class="page-section" style="padding-top: calc(var(--nav-height) + 40px);">
+  <div class="container">
+    <div class="section-header">
+      <h2>作品库</h2>
+      <p class="subtitle">共 {{ collections.works | length }} 件作品</p>
+    </div>
+
+    {# 分类筛选标签 — 模板层添加"全部"选项 #}
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="filter-tab active" data-filter="全部">全部</button>
+      {% for cat in collections.categories %}
+      <button class="filter-tab" data-filter="{{ cat }}">{{ cat }}</button>
+      {% endfor %}
+    </div>
+
+    {# 瀑布流网格 #}
+    <div class="masonry-grid" id="masonry-grid">
+      {% for work in collections.works %}
+        {% include "work-card.njk" %}
+      {% endfor %}
+    </div>
+
+    {# 空状态 #}
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <p>该分类下暂无作品</p>
+    </div>
+  </div>
+</section>
