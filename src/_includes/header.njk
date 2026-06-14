@@ -2,9 +2,9 @@
   <div class="nav-inner">
     <a href="{{ site.basePath }}" class="nav-logo">{{ site.title }}</a>
     <nav class="nav-links">
-      <a href="{{ site.basePath }}">首页</a>
-      <a href="{{ site.basePath }}portfolio/">作品库</a>
-      <a href="{{ site.basePath }}about/">关于</a>
+      <a href="{{ site.basePath }}"{% if page.url == site.basePath or page.url == '/' %} class="active"{% endif %}>首页</a>
+      <a href="{{ site.basePath }}portfolio/"{% if page.url == site.basePath + 'portfolio/' %} class="active"{% endif %}>作品库</a>
+      <a href="{{ site.basePath }}about/"{% if page.url == site.basePath + 'about/' %} class="active"{% endif %}>关于</a>
     </nav>
   </div>
 </header>
