@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: 关于
+permalink: "about/index.html"
+---
+
+<section class="about-section">
+  <div class="about-avatar">
+    {# 替换为你的头像 #}
+    <img src="{{ site.basePath }}assets/works/avatar-placeholder.jpg" alt="头像">
+  </div>
+
+  <h1>你好，我是 {{ site.author }}</h1>
+
+  <div class="bio">
+    <p>一名热爱动态设计的创作者，专注于 After Effects 的学习与实践。</p>
+    <p>这里记录了我从入门到精通的练习历程，每一件作品都是一次新的尝试和成长。</p>
+  </div>
+
+  <h3 style="margin-bottom:16px;">技能</h3>
+  <div class="skills-list">
+    <span class="skill-item">After Effects</span>
+    <span class="skill-item">Premiere Pro</span>
+    <span class="skill-item">Photoshop</span>
+    <span class="skill-item">Illustrator</span>
+    <span class="skill-item">Cinema 4D</span>
+  </div>
+
+  <h3 style="margin-bottom:16px;">联系方式</h3>
+  <div class="contact-links">
+    <a href="mailto:your-email@example.com">📧 Email</a>
+    <a href="https://github.com/USERNAME" target="_blank" rel="noopener">🐙 GitHub</a>
+    <a href="https://space.bilibili.com/ID" target="_blank" rel="noopener">📺 Bilibili</a>
+  </div>
+</section>
