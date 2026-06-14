@@ -7,8 +7,8 @@ pagination:
 permalink: "works/{{ work.fileSlug }}/index.html"
 ---
 
-{% set prevWork = work | getPreviousCollectionItem(collections.works) %}
-{% set nextWork = work | getNextCollectionItem(collections.works) %}
+{% set prevWork = collections.works | getPreviousCollectionItem(work) %}
+{% set nextWork = collections.works | getNextCollectionItem(work) %}
 
 <article class="work-detail">
   {# 媒体区域 #}
