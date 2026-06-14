@@ -139,6 +139,15 @@ iframe {
   border-bottom-color: var(--accent);
 }
 
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+  }
+}
+
 /* ------------------------------------------------------------
    4. Footer
    ------------------------------------------------------------ */
@@ -261,6 +270,12 @@ iframe {
   margin: 0 auto;
 }
 
+@media (max-width: 640px) {
+  .page-section {
+    padding: 48px 16px;
+  }
+}
+
 /* ------------------------------------------------------------
    8. Filter Tabs
    ------------------------------------------------------------ */
@@ -332,7 +347,6 @@ iframe {
 .grid-item.hidden {
   opacity: 0;
   transform: scale(0.9);
-  position: absolute;
   pointer-events: none;
 }
 
